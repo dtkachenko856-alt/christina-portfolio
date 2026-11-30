@@ -1,4 +1,4 @@
-import { json } from '@remix-run/cloudflare';
+import { json } from '@vercel/remix';
 import { useLoaderData } from '@remix-run/react';
 import { Footer } from '~/components/footer';
 import { Heading } from '~/components/heading';

@@ -2,37 +2,39 @@ import config from '~/config.json';
 
 export const navLinks = [
   {
+    label: 'Home',
+    pathname: '/#intro',
+  },
+  {
+    label: 'About',
+    pathname: '/#about',
+  },
+  {
+    label: 'Experience',
+    pathname: '/#experience',
+  },
+  {
+    label: 'Education',
+    pathname: '/#education',
+  },
+  {
     label: 'Projects',
-    pathname: '/#project-1',
-  },
-  {
-    label: 'Details',
-    pathname: '/#details',
-  },
-  {
-    label: 'Articles',
-    pathname: '/articles',
+    pathname: '/#projects',
   },
   {
     label: 'Contact',
-    pathname: '/contact',
+    pathname: '/#contact',
   },
 ];
 
 export const socialLinks = [
   {
-    label: 'Bluesky',
-    url: `https://bsky.app/profile/${config.bluesky}`,
-    icon: 'bluesky',
-  },
-  {
-    label: 'Figma',
-    url: `https://www.figma.com/${config.figma}`,
-    icon: 'figma',
-  },
-  {
-    label: 'Github',
-    url: `https://github.com/${config.github}`,
+    label: 'GitHub',
     icon: 'github',
+  },
+  {
+    label: 'LinkedIn',
+    url: config.linkedinUrl,
+    icon: 'link',
   },
 ];

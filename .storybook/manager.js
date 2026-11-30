@@ -1,11 +1,10 @@
 import { themes } from '@storybook/theming';
 import { addons } from '@storybook/addons';
+import config from '../app/config.json';
 
 addons.setConfig({
   theme: {
     ...themes.dark,
-    brandImage: './icon.svg',
-    brandTitle: 'Hamish Williams Components',
-    brandUrl: 'https://hamishw.com',
+    brandTitle: `${config.name} Components`,
   },
 });

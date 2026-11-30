@@ -1,3 +1,5 @@
+import demoNeon from '~/assets/demo-neon.jpg';
+import demoNeonPlaceholder from '~/assets/demo-neon-placeholder.jpg';
 import { Image } from '~/components/image';
 import { StoryContainer } from '../../../.storybook/story-container';
 
@@ -7,10 +9,10 @@ export default {
 
 const imageData = {
   alt: 'An abstract purple and pink neon thing',
-  src: '/static/modern-styling-in-react-banner.jpg',
+  src: demoNeon,
   width: 960,
   height: 540,
-  placeholder: '/static/modern-styling-in-react-banner-placeholder.jpg',
+  placeholder: demoNeonPlaceholder,
 };
 
 const Story = args => (

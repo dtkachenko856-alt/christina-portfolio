@@ -26,6 +26,10 @@
 
   .logo {
     display: flex;
+    color: var(--textTitle);
+    font-size: 1.5rem;
+    font-weight: var(--fontWeightMedium);
+    text-decoration: none;
     position: relative;
     padding: var(--spaceS) var(--spaceS) var(--spaceL);
     z-index: var(--zIndex2);
@@ -133,9 +137,13 @@
     color: var(--textLight);
     transition: color var(--durationM) var(--bezierFastoutSlowin);
 
-    &:hover,
-    &:active {
+    &[href]:hover,
+    &[href]:active {
       color: var(--accent);
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.5;
     }
   }
 

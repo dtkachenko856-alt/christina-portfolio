@@ -1,3 +1,6 @@
+import demoNeon from '~/assets/demo-neon.jpg';
+import demoNeonPlaceholder from '~/assets/demo-neon-placeholder.jpg';
+import demoBlue from '~/assets/demo-blue.jpg';
 import { Carousel } from '~/components/carousel';
 import { StoryContainer } from '../../../.storybook/story-container';
 
@@ -9,14 +12,14 @@ export const Images = () => (
   <StoryContainer>
     <Carousel
       style={{ maxWidth: 800, width: '100%' }}
-      placeholder="/static/modern-styling-in-react-banner-placeholder.jpg"
+      placeholder={demoNeonPlaceholder}
       images={[
         {
-          src: '/static/modern-styling-in-react-banner.jpg',
+          src: demoNeon,
           alt: 'Neon pink and blue lights',
         },
         {
-          src: '/static/hello-world-banner.jpg',
+          src: demoBlue,
           alt: 'Geometric blue shapes',
         },
       ]}

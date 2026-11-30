@@ -51,13 +51,16 @@ export const DisplacementSphere = props => {
   useEffect(() => {
     const { innerWidth, innerHeight } = window;
     mouse.current = new Vector2(0.8, 0.5);
-    renderer.current = new WebGLRenderer({
-      canvas: canvasRef.current,
-      antialias: false,
-      alpha: true,
-      powerPreference: 'high-performance',
-      failIfMajorPerformanceCaveat: true,
-    });
+    try {
+      renderer.current = new WebGLRenderer({
+        canvas: canvasRef.current,
+        antialias: false,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      return;
+    }
     renderer.current.setSize(innerWidth, innerHeight);
     renderer.current.setPixelRatio(1);
     renderer.current.outputColorSpace = LinearSRGBColorSpace;
@@ -90,10 +93,13 @@ export const DisplacementSphere = props => {
     return () => {
       cleanScene(scene.current);
       cleanRenderer(renderer.current);
+      renderer.current = null;
     };
   }, []);
 
   useEffect(() => {
+    if (!renderer.current) return;
+
     const dirLight = new DirectionalLight(0xffffff, theme === 'light' ? 1.8 : 2.0);
     const ambientLight = new AmbientLight(0xffffff, theme === 'light' ? 2.7 : 0.4);
 
@@ -111,16 +117,12 @@ export const DisplacementSphere = props => {
 
   useEffect(() => {
     const { width, height } = windowSize;
+    if (!renderer.current || !width || !height) return;
 
     const adjustedHeight = height + height * 0.3;
     renderer.current.setSize(width, adjustedHeight);
     camera.current.aspect = width / adjustedHeight;
     camera.current.updateProjectionMatrix();
-
-    // Render a single frame on resize when not animating
-    if (reduceMotion) {
-      renderer.current.render(scene.current, camera.current);
-    }
 
     if (width <= media.mobile) {
       sphere.current.position.x = 14;
@@ -132,7 +134,9 @@ export const DisplacementSphere = props => {
       sphere.current.position.x = 22;
       sphere.current.position.y = 16;
     }
-  }, [reduceMotion, windowSize]);
+
+    renderer.current.render(scene.current, camera.current);
+  }, [windowSize]);
 
   useEffect(() => {
     const onMouseMove = throttle(event => {
@@ -155,6 +159,8 @@ export const DisplacementSphere = props => {
   }, [isInViewport, reduceMotion, rotationX, rotationY]);
 
   useEffect(() => {
+    if (!renderer.current) return;
+
     let animation;
 
     const animate = () => {

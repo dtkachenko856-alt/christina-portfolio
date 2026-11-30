@@ -1,12 +1,7 @@
-import phoneTexture2Large from '~/assets/gamestack-list-large.jpg';
-import phoneTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import phoneTexture2 from '~/assets/gamestack-list.jpg';
-import phoneTextureLarge from '~/assets/gamestack-login-large.jpg';
-import phoneTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import phoneTexture from '~/assets/gamestack-login.jpg';
-import laptopTexture from '~/assets/spr-lesson-builder-dark-large.jpg';
-import laptopTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import laptopTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
+import demoBlue from '~/assets/demo-blue.jpg';
+import demoBluePlaceholder from '~/assets/demo-blue-placeholder.jpg';
+import demoNeon from '~/assets/demo-neon.jpg';
+import demoNeonPlaceholder from '~/assets/demo-neon-placeholder.jpg';
 import { Model } from '~/components/model';
 import { StoryContainer } from '../../../.storybook/story-container';
 import { deviceModels } from './device-models';
@@ -28,16 +23,16 @@ export const Phone = () => (
           ...deviceModels.phone,
           position: { x: -0.6, y: 0.8, z: 0.1 },
           texture: {
-            srcSet: `${phoneTexture} 375w, ${phoneTextureLarge} 750w`,
-            placeholder: phoneTexturePlaceholder,
+            srcSet: `${demoBlue} 1920w`,
+            placeholder: demoBluePlaceholder,
           },
         },
         {
           ...deviceModels.phone,
           position: { x: 0.6, y: -0.8, z: 0.4 },
           texture: {
-            srcSet: `${phoneTexture2} 375w, ${phoneTexture2Large} 750w`,
-            placeholder: phoneTexture2Placeholder,
+            srcSet: `${demoNeon} 1920w`,
+            placeholder: demoNeonPlaceholder,
           },
         },
       ]}
@@ -56,8 +51,8 @@ export const Laptop = () => (
           ...deviceModels.laptop,
           position: { x: 0, y: 0, z: 0 },
           texture: {
-            srcSet: `${laptopTexture} 800w, ${laptopTextureLarge} 1920w`,
-            placeholder: laptopTexturePlaceholder,
+            srcSet: `${demoNeon} 1920w`,
+            placeholder: demoNeonPlaceholder,
           },
         },
       ]}

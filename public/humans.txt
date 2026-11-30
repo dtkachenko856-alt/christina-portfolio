@@ -1,39 +1,6 @@
-__  __  __
-\ \ \ \ \/
- \ \/\ \
-  \/  \/
+Christina Tchagalidze
+https://github.com/christina-i386
+https://www.linkedin.com/in/christina882/
 
-The humans.txt file explains the team, technology,
-and graphic assets behind this site humanstxt.org.
-
-_______________________________________________________________________________
-
-DESIGNER | デザイナー
-
-Hamish Williams
-Hand crafted design & web development
-
-Design tools:
-Figma
-Photoshop
-Blender
-
-twitter.com/hamishmw
-github.com/hamishmw
-
-_______________________________________________________________________________
-
-TECHNOLOGY | テクノロジー
-
-React
-Remix
-Three.js
-Framer Motion
-
-_______________________________________________________________________________
-
-FONTS | フォント
-
-Gotham
-IPA Gothic Regular
-Hiragino Kaku Gothic W8
+Original portfolio template by Hamish Williams
+https://github.com/HamishMW/portfolio

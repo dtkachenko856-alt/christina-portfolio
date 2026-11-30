@@ -1,14 +1,12 @@
 import { Icon } from '~/components/icon';
-import { Monogram } from '~/components/monogram';
 import { useTheme } from '~/components/theme-provider';
 import { tokens } from '~/components/theme-provider/theme';
 import { Transition } from '~/components/transition';
 import { useScrollToHash, useWindowSize } from '~/hooks';
 import { Link as RouterLink, useLocation } from '@remix-run/react';
 import { useEffect, useRef, useState } from 'react';
-import { cssProps, media, msToNum, numToMs } from '~/utils/style';
+import { cssProps, msToNum, numToMs } from '~/utils/style';
 import { NavToggle } from './nav-toggle';
-import { ThemeToggle } from './theme-toggle';
 import { navLinks, socialLinks } from './nav-data';
 import config from '~/config.json';
 import styles from './navbar.module.css';
@@ -21,7 +19,6 @@ export const Navbar = () => {
   const location = useLocation();
   const windowSize = useWindowSize();
   const headerRef = useRef();
-  const isMobile = windowSize.width <= media.mobile || windowSize.height <= 696;
   const scrollToHash = useScrollToHash();
 
   useEffect(() => {
@@ -147,13 +144,13 @@ export const Navbar = () => {
         to={location.pathname === '/' ? '/#intro' : '/'}
         data-navbar-item
         className={styles.logo}
-        aria-label={`${config.name}, ${config.role}`}
+        aria-label={`${config.name} home`}
         onClick={handleMobileNavClick}
       >
-        <Monogram highlight />
+        <span aria-hidden>{config.name[0]}</span>
       </RouterLink>
       <NavToggle onClick={() => setMenuOpen(!menuOpen)} menuOpen={menuOpen} />
-      <nav className={styles.nav}>
+      <nav className={styles.nav} aria-label="Portfolio">
         <div className={styles.navList}>
           {navLinks.map(({ label, pathname }) => (
             <RouterLink
@@ -174,7 +171,7 @@ export const Navbar = () => {
       </nav>
       <Transition unmount in={menuOpen} timeout={msToNum(tokens.base.durationL)}>
         {({ visible, nodeRef }) => (
-          <nav className={styles.mobileNav} data-visible={visible} ref={nodeRef}>
+          <nav className={styles.mobileNav} aria-label="Portfolio" data-visible={visible} ref={nodeRef}>
             {navLinks.map(({ label, pathname }, index) => (
               <RouterLink
                 unstable_viewTransition
@@ -195,29 +192,39 @@ export const Navbar = () => {
               </RouterLink>
             ))}
             <NavbarIcons />
-            <ThemeToggle isMobile />
           </nav>
         )}
       </Transition>
-      {!isMobile && <ThemeToggle data-navbar-item />}
     </header>
   );
 };
 
 const NavbarIcons = ({ desktop }) => (
   <div className={styles.navIcons}>
-    {socialLinks.map(({ label, url, icon }) => (
+    {socialLinks.map(({ label, url, icon }) => url ? (
       <a
         key={label}
         data-navbar-item={desktop || undefined}
         className={styles.navIconLink}
         aria-label={label}
+        title={label}
         href={url}
         target="_blank"
         rel="noopener noreferrer"
       >
         <Icon className={styles.navIcon} icon={icon} />
       </a>
+    ) : (
+      <span
+        key={label}
+        className={styles.navIconLink}
+        role="link"
+        aria-label={label}
+        aria-disabled="true"
+        title={label}
+      >
+        <Icon className={styles.navIcon} icon={icon} />
+      </span>
     ))}
   </div>
 );

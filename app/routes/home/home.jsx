@@ -1,23 +1,17 @@
-import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
-import gamestackTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import gamestackTexture2 from '~/assets/gamestack-list.jpg';
-import gamestackTextureLarge from '~/assets/gamestack-login-large.jpg';
-import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import gamestackTexture from '~/assets/gamestack-login.jpg';
-import sliceTextureLarge from '~/assets/slice-app-large.jpg';
-import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
-import sliceTexture from '~/assets/slice-app.jpg';
-import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
 import { Profile } from './profile';
-import { ProjectSummary } from './project-summary';
+import { Button } from '~/components/button';
+import { Heading } from '~/components/heading';
+import { Link } from '~/components/link';
+import { Section } from '~/components/section';
+import { Text } from '~/components/text';
 import { useEffect, useRef, useState } from 'react';
+import { classes } from '~/utils/style';
 import config from '~/config.json';
 import styles from './home.module.css';
+import { projectFilters, projects } from './project-data';
 
 // Prefetch draco decoader wasm
 export const links = () => {
@@ -41,37 +35,43 @@ export const links = () => {
 
 export const meta = () => {
   return baseMeta({
-    title: 'Designer + Developer',
-    description: `Design portfolio of ${config.name} — a product designer working on web & mobile apps with a focus on motion, experience design, and accessibility.`,
+    title: config.role,
+    description: `${config.name} is a senior software engineer focused on ${config.focus}.`,
   });
 };
 
 export const Home = () => {
-  const [visibleSections, setVisibleSections] = useState([]);
+  const [filter, setFilter] = useState('All');
+  const [industry, setIndustry] = useState('');
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
   const intro = useRef();
-  const projectOne = useRef();
-  const projectTwo = useRef();
-  const projectThree = useRef();
-  const details = useRef();
+  const categoryProjects =
+    filter === 'All'
+      ? projects
+      : projects.filter(
+          ({ category, tags }) => category === filter || tags.includes(filter)
+        );
+
+  const showIndustryFilter = filter === 'Benchmark' || filter === 'Model Evaluation';
+  const industries = showIndustryFilter
+    ? [
+        ...new Set(
+          categoryProjects.flatMap(project =>
+            project.industryFocus ? [project.industryFocus.industry] : []
+          )
+        ),
+      ]
+    : [];
+  const visibleProjects = industry
+    ? categoryProjects.filter(project => project.industryFocus?.industry === industry)
+    : categoryProjects;
+
+  function selectCategory(category) {
+    setFilter(category);
+    setIndustry('');
+  }
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, details];
-
-    const sectionObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const section = entry.target;
-            observer.unobserve(section);
-            if (visibleSections.includes(section)) return;
-            setVisibleSections(prevSections => [...prevSections, section]);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
-    );
-
     const indicatorObserver = new IntersectionObserver(
       ([entry]) => {
         setScrollIndicatorHidden(!entry.isIntersecting);
@@ -79,17 +79,12 @@ export const Home = () => {
       { rootMargin: '-100% 0px 0px 0px' }
     );
 
-    sections.forEach(section => {
-      sectionObserver.observe(section.current);
-    });
-
     indicatorObserver.observe(intro.current);
 
     return () => {
-      sectionObserver.disconnect();
       indicatorObserver.disconnect();
     };
-  }, [visibleSections]);
+  }, []);
 
   return (
     <div className={styles.home}>
@@ -98,76 +93,115 @@ export const Home = () => {
         sectionRef={intro}
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="Designing the future of education"
-        description="Designing a platform to help educators build better online courseware"
-        buttonText="View project"
-        buttonLink="/projects/smart-sparrow"
-        model={{
-          type: 'laptop',
-          alt: 'Smart Sparrow lesson builder',
-          textures: [
-            {
-              srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
-              placeholder: sprTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title="Video game progress tracking"
-        description="Design and development for a video game tracking app built in React Native"
-        buttonText="View website"
-        buttonLink="https://gamestack.hamishw.com"
-        model={{
-          type: 'phone',
-          alt: 'App login screen',
-          textures: [
-            {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
-            },
-            {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title="Biomedical image collaboration"
-        description="Increasing the amount of collaboration in Slice, an app for biomedical imaging"
-        buttonText="View project"
-        buttonLink="/projects/slice"
-        model={{
-          type: 'laptop',
-          alt: 'Annotating a biomedical image in the Slice app',
-          textures: [
-            {
-              srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-              placeholder: sliceTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <Profile
-        sectionRef={details}
-        visible={visibleSections.includes(details.current)}
-        id="details"
-      />
+      <Profile />
+      <Section
+        as="section"
+        className={classes(styles.section, styles.projectsSection)}
+        id="projects"
+        aria-labelledby="projects-title"
+        tabIndex={-1}
+      >
+        <Heading as="h2" level={2} id="projects-title">
+          Projects
+        </Heading>
+        <Text as="p">
+          Case studies of live products, benchmarks, and model evaluation.
+        </Text>
+        <div
+          className={styles.projectFilters}
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {projectFilters.map(category => (
+            <button
+              type="button"
+              key={category}
+              aria-pressed={category === filter}
+              aria-controls="project-results"
+              onClick={() => selectCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+        {showIndustryFilter && (
+          <label className={styles.industryFilter}>
+            Industry focus
+            <select
+              value={industry}
+              aria-controls="project-results"
+              onChange={event => setIndustry(event.target.value)}
+            >
+              <option value="">All industries</option>
+              {industries.map(option => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <div className={styles.projectGrid} id="project-results">
+          {visibleProjects.map(
+            ({ id, title, category, description, illustrationAlt, industryFocus }) => (
+              <article className={styles.projectCard} key={id}>
+                <figure className={styles.projectArtwork}>
+                  <img
+                    className={styles.projectPreview}
+                    src={`/projects/${id}.jpg`}
+                    alt={illustrationAlt ?? `${title} product preview`}
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                  />
+                  {illustrationAlt && (
+                    <Text as="figcaption" size="s" className={styles.illustrationCaption}>
+                      AI-generated illustration
+                    </Text>
+                  )}
+                </figure>
+                <div className={styles.projectDetails}>
+                  <Text as="p" size="s" className={styles.projectCategory}>
+                    {[category, industryFocus?.industry].filter(Boolean).join(' | ')}
+                  </Text>
+                  <Heading as="h3" level={4}>
+                    {title}
+                  </Heading>
+                  <Text as="p">{description}</Text>
+                  <Link
+                    href={`/projects/${id}`}
+                    aria-label={`Read more about ${title}`}
+                    unstable_viewTransition={false}
+                  >
+                    Read more
+                  </Link>
+                </div>
+              </article>
+            )
+          )}
+        </div>
+      </Section>
+      <Section
+        as="section"
+        className={styles.section}
+        id="contact"
+        aria-labelledby="contact-title"
+        tabIndex={-1}
+      >
+        <Heading as="h2" level={2} id="contact-title">
+          Contact
+        </Heading>
+        <Text as="p">
+          Reach out about AI evaluation, benchmark development, or software engineering
+          opportunities.
+        </Text>
+        <div className={styles.contactLinks}>
+          <Button href={config.linkedinUrl} icon="link">
+            Contact on LinkedIn
+          </Button>
+          <Button type="button" icon="github" secondary disabled>
+            GitHub profile
+          </Button>
+        </div>
+      </Section>
       <Footer />
     </div>
   );

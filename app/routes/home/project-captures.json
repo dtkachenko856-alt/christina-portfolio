@@ -1,0 +1,223 @@
+{
+  "ente-auth": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/ente-auth-1.jpg",
+      "source": "https://ente.com/auth/"
+    },
+    {
+      "title": "Secure Backups",
+      "src": "/projects/gallery/ente-auth-2.jpg",
+      "source": "https://ente.com/auth/"
+    },
+    {
+      "title": "Offline mode",
+      "src": "/projects/gallery/ente-auth-3.jpg",
+      "source": "https://ente.com/auth/"
+    }
+  ],
+  "pocketsmith": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/pocketsmith-1.jpg",
+      "source": "https://www.pocketsmith.com/"
+    },
+    {
+      "title": "Finance features",
+      "src": "/projects/gallery/pocketsmith-2.jpg",
+      "source": "https://www.pocketsmith.com/features/"
+    },
+    {
+      "title": "Budgets and reporting",
+      "src": "/projects/gallery/pocketsmith-3.jpg",
+      "source": "https://www.pocketsmith.com/"
+    }
+  ],
+  "heylogin": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/heylogin-1.jpg",
+      "source": "https://www.heylogin.com/en"
+    },
+    {
+      "title": "Phone sign-in",
+      "src": "/projects/gallery/heylogin-2.jpg",
+      "source": "https://www.heylogin.com/en/login"
+    },
+    {
+      "title": "Security features",
+      "src": "/projects/gallery/heylogin-3.jpg",
+      "source": "https://www.heylogin.com/en"
+    }
+  ],
+  "invoice-ninja": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/invoice-ninja-1.jpg",
+      "source": "https://invoiceninja.com/"
+    },
+    {
+      "title": "Invoicing and quotes",
+      "src": "/projects/gallery/invoice-ninja-2.jpg",
+      "source": "https://invoiceninja.com/invoicing/"
+    },
+    {
+      "title": "Client portal",
+      "src": "/projects/gallery/invoice-ninja-3.jpg",
+      "source": "https://invoiceninja.com/client-portal/"
+    }
+  ],
+  "artificial-analysis": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/artificial-analysis-1.jpg",
+      "source": "https://artificialanalysis.ai/"
+    },
+    {
+      "title": "Intelligence",
+      "src": "/projects/gallery/artificial-analysis-2.jpg",
+      "source": "https://artificialanalysis.ai/"
+    },
+    {
+      "title": "Benchmarks",
+      "src": "/projects/gallery/artificial-analysis-3.jpg",
+      "source": "https://artificialanalysis.ai/"
+    }
+  ],
+  "outline": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/outline-1.jpg",
+      "source": "https://www.getoutline.com/"
+    },
+    {
+      "title": "Search and answers",
+      "src": "/projects/gallery/outline-2.jpg",
+      "source": "https://www.getoutline.com/"
+    },
+    {
+      "title": "Security & permissions",
+      "src": "/projects/gallery/outline-3.jpg",
+      "source": "https://www.getoutline.com/"
+    }
+  ],
+  "knowt": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/knowt-1.jpg",
+      "source": "https://knowt.com/"
+    },
+    {
+      "title": "Flashcards",
+      "src": "/projects/gallery/knowt-2.jpg",
+      "source": "https://knowt.com/flashcards"
+    },
+    {
+      "title": "Learn mode",
+      "src": "/projects/gallery/knowt-3.jpg",
+      "source": "https://knowt.com/learn-mode"
+    }
+  ],
+  "fibery": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/fibery-1.jpg",
+      "source": "https://fibery.com/"
+    },
+    {
+      "title": "Workspace templates",
+      "src": "/projects/gallery/fibery-2.jpg",
+      "source": "https://fibery.com/"
+    },
+    {
+      "title": "Workspace features",
+      "src": "/projects/gallery/fibery-3.jpg",
+      "source": "https://fibery.com/"
+    }
+  ],
+  "inspect-model-evaluation": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/inspect-model-evaluation-1.jpg",
+      "source": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "title": "Getting Started",
+      "src": "/projects/gallery/inspect-model-evaluation-2.jpg",
+      "source": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "title": "Python API",
+      "src": "/projects/gallery/inspect-model-evaluation-3.jpg",
+      "source": "https://inspect.aisi.org.uk/"
+    }
+  ],
+  "elicit": [
+    {
+      "title": "Overview",
+      "src": "/projects/gallery/elicit-1.jpg",
+      "source": "https://elicit.com/"
+    },
+    {
+      "title": "Research Agent",
+      "src": "/projects/gallery/elicit-2.jpg",
+      "source": "https://elicit.com/solutions/research-agent"
+    },
+    {
+      "title": "Research reports",
+      "src": "/projects/gallery/elicit-3.jpg",
+      "source": "https://elicit.com/solutions/reports"
+    }
+  ],
+  "lunch-money": [
+    {
+      "title": "Budget dashboard",
+      "src": "/projects/lunch-money.jpg",
+      "source": "https://lunchmoney.app/"
+    },
+    {
+      "title": "Budget categories",
+      "src": "/projects/gallery/lunch-money-2.jpg",
+      "source": "https://lunchmoney.app/features/budgeting/"
+    },
+    {
+      "title": "Cash-flow calendar",
+      "src": "/projects/gallery/lunch-money-3.jpg",
+      "source": "https://lunchmoney.app/features/calendar/"
+    }
+  ],
+  "terminal-bench": [
+    {
+      "title": "Benchmark overview",
+      "src": "/projects/gallery/terminal-bench-1.jpg",
+      "source": "https://www.tbench.ai/"
+    },
+    {
+      "title": "Benchmark catalog",
+      "src": "/projects/gallery/terminal-bench-2.jpg",
+      "source": "https://www.tbench.ai/benchmarks"
+    },
+    {
+      "title": "Leaderboard results",
+      "src": "/projects/gallery/terminal-bench-3.jpg",
+      "source": "https://www.tbench.ai/"
+    }
+  ],
+  "swe-bench": [
+    {
+      "title": "Official leaderboards",
+      "src": "/projects/gallery/swe-bench-1.jpg",
+      "source": "https://www.swebench.com/"
+    },
+    {
+      "title": "SWE-bench Verified",
+      "src": "/projects/gallery/swe-bench-2.jpg",
+      "source": "https://www.swebench.com/verified.html"
+    },
+    {
+      "title": "SWE-bench Multimodal",
+      "src": "/projects/gallery/swe-bench-3.jpg",
+      "source": "https://www.swebench.com/multimodal.html"
+    }
+  ]
+}

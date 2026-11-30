@@ -1,3 +1,139 @@
 .home {
   overflow-x: hidden;
 }
+
+.section {
+  display: grid;
+  justify-items: start;
+  gap: var(--spaceL);
+  width: min(100%, 1024px);
+  margin-inline: auto;
+  padding-block: var(--space4XL);
+}
+
+.projectsSection {
+  width: min(100%, 1260px);
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spaceL);
+  width: 100%;
+
+  @media (max-width: 1099px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 639px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.projectCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--text) 16%, transparent);
+  border-radius: 12px;
+  background: var(--backgroundLight);
+}
+
+.projectArtwork {
+  margin: 0;
+}
+
+.illustrationCaption {
+  padding: var(--spaceS) var(--spaceL) 0;
+  color: var(--textLight);
+}
+
+.projectPreview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-bottom: 1px solid color-mix(in oklab, var(--text) 16%, transparent);
+  background: var(--background);
+}
+
+.projectDetails {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spaceS);
+  padding: var(--spaceL);
+
+  & a {
+    margin-top: auto;
+  }
+}
+
+.projectCategory {
+  color: var(--textLight);
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spaceM);
+}
+
+.projectFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spaceS);
+
+  & button {
+    padding: var(--spaceS) var(--spaceM);
+    border: 1px solid color-mix(in oklab, var(--text) 22%, transparent);
+    border-radius: 999px;
+    background: var(--backgroundLight);
+    color: var(--textBody);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  & button:hover {
+    border-color: var(--primary);
+  }
+
+  & button[aria-pressed='true'] {
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: var(--fontWeightMedium);
+  }
+
+  & button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+.industryFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spaceS);
+  color: var(--textBody);
+  font-weight: var(--fontWeightMedium);
+
+  & select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: var(--spaceXS) var(--spaceM);
+    border: 1px solid color-mix(in oklab, var(--text) 22%, transparent);
+    border-radius: 8px;
+    background: var(--backgroundLight);
+    color: var(--textBody);
+    font: inherit;
+  }
+
+  & select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}

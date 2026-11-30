@@ -77,5 +77,6 @@ void main() {
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
 
-  gl_FragColor = vec4(outgoingLight, diffuseColor.a);
+  vec3 blush = mix(outgoingLight * vec3(1.0, 0.78, 0.89), vec3(1.0, 0.9, 0.95), 0.28);
+  gl_FragColor = vec4(blush, diffuseColor.a);
 }

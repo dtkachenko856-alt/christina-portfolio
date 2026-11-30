@@ -16,6 +16,17 @@ Once it's done start up a local server with:
 npm run dev
 ```
 
+## Deploy to Vercel
+
+Import this repository into Vercel and use the default Remix build command:
+
+```bash
+npm run build
+```
+
+Set `SESSION_SECRET` in the Vercel project's environment variables to a private,
+random value. This secret is used to sign the theme preference cookie.
+
 To view the components storybook:
 
 ```bash
